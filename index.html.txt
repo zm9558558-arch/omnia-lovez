@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Omnia ❤️</title>
+<style>
+body{margin:0;font-family:Arial;background:black;color:white;text-align:center;overflow-x:hidden;}
+#login{margin-top:150px;}
+input,button{padding:10px;border:none;border-radius:10px;}
+button{background:red;color:white;cursor:pointer;}
+.hidden{display:none;}
+.section{margin:40px 0;}
+img{width:250px;border-radius:20px;margin:10px;transition:0.4s;}
+img:hover{transform:scale(1.1);}
+#hearts span{position:fixed;bottom:-10px;animation:float 5s linear infinite;}
+@keyframes float{to{transform:translateY(-100vh);opacity:0;}}
+.big{font-size:26px;margin:20px;}
+</style>
+</head>
+<body>
+
+<!-- 🔐 باسورد -->
+<div id="login">
+  <h2>ادخلي الباسورد يا أمنية ❤️</h2>
+  <input type="password" id="pass">
+  <br><br>
+  <button onclick="enter()">دخول</button>
+</div>
+
+<!-- 🎬 شاشة تحميل -->
+<div id="intro" class="hidden">
+  <h1>استني ثانية... 👀</h1>
+</div>
+
+<!-- ❤️ المحتوى -->
+<div id="main" class="hidden">
+  <h1>أمنية ❤️</h1>
+  <p id="typing" class="big"></p>
+
+  <!-- صور -->
+  <div class="section">
+    <h2>ذكرياتنا 📸</h2>
+    <img src="1.jpg">
+    <img src="2.jpg">
+    <img src="3.jpg">
+  </div>
+
+  <!-- أغنية -->
+  <div class="section">
+    <h2>أغنيتنا 🎶</h2>
+    <iframe width="300" height="170"
+    src="https://www.youtube.com/embed/w7JBHSx5ScA?autoplay=1&loop=1&playlist=w7JBHSx5ScA"
+    frameborder="0" allowfullscreen></iframe>
+  </div>
+
+  <!-- عداد -->
+  <div class="section">
+    <h2>من يوم 25/4 ❤️</h2>
+    <p id="counter"></p>
+  </div>
+
+  <!-- مفاجأة -->
+  <div class="section">
+    <button onclick="gift()">اضغطي هنا 💖</button>
+  </div>
+
+</div>
+
+<div id="hearts"></div>
+
+<script>
+function enter(){
+  if(document.getElementById("pass").value=="25/4"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("intro").style.display="block";
+    setTimeout(()=>{
+      document.getElementById("intro").style.display="none";
+      document.getElementById("main").style.display="block";
+      typeMsg();
+    },2000);
+  }else{alert("غلط 😢");}
+}
+
+// رسالة تدريجية
+var msg="فاكرة اليوم ده؟ 25/4 ❤️ اليوم اللي حياتي اتغيرت فيه... ومن ساعتها وأنا مش شايف غيرك ❤️";
+var i=0;
+function typeMsg(){
+  let speed=50;
+  function write(){
+    if(i<msg.length){
+      document.getElementById("typing").innerHTML+=msg.charAt(i);
+      i++;
+      setTimeout(write,speed);
+    }
+  }
+  write();
+}
+
+// عداد أيام
+var start=new Date("2024-04-25");
+setInterval(()=>{
+  let now=new Date();
+  let diff=now-start;
+  let days=Math.floor(diff/(1000*60*60*24));
+  document.getElementById("counter").innerHTML=days+" يوم حب ❤️";
+},1000);
+
+// قلوب طايرة
+setInterval(()=>{
+  let heart=document.createElement("span");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},300);
+
+// مفاجأة
+function gift(){alert("أنا محظوظ إنك معايا ❤️");}
+</script>
+</body>
+</html>
